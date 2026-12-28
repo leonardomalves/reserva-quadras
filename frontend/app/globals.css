@@ -1,0 +1,483 @@
+/*
+ * @author      Leonardo Lima (KREV)
+ * @github      https://github.com/leonardomalves
+ *
+ * @project     embarca-quadras
+ * @file        app/globals.css
+ * @description Global styles: neutral palette, responsive grid, dialog and visible focus states.
+ *
+ * Copyright (c) 2026 Leonardo Lima
+ */
+
+:root {
+  --bg: #f5f6f4;
+  --surface: #ffffff;
+  --text: #1d2521;
+  --muted: #5a645f;
+  --border: #d5dbd7;
+  --primary: #1b5e3f;
+  --primary-text: #ffffff;
+  --free-bg: #e7f3ec;
+  --free-border: #1b5e3f;
+  --taken-bg: #e9e9e9;
+  --taken-border: #8a8f8c;
+  --danger: #9b2c2c;
+  --warning-bg: #fff4d6;
+  --warning-border: #b7791f;
+  --success-bg: #e7f3ec;
+  --info-bg: #e8eef8;
+  --error-bg: #fbe9e9;
+  --focus: #0b57d0;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--primary);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3.subheading {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+}
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.page--narrow {
+  max-width: 460px;
+}
+
+.page-header {
+  margin-bottom: 1rem;
+}
+
+.page-header--row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Notices (aria-live regions) */
+
+.notice-region:empty {
+  display: none;
+}
+
+.notice {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+  border: 1px solid transparent;
+}
+
+.notice--success {
+  background: var(--success-bg);
+  border-color: var(--free-border);
+}
+
+.notice--info {
+  background: var(--info-bg);
+  border-color: #9bb3d6;
+}
+
+.notice--error {
+  background: var(--error-bg);
+  border-color: var(--danger);
+}
+
+.error,
+.field-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.field-error {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.warning {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--warning-border);
+  padding: 0.5rem 0.75rem;
+  font-weight: 700;
+  margin: 0.75rem 0;
+}
+
+/* Buttons */
+
+.button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button.primary {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.button.small {
+  min-height: 36px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.92rem;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Forms */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form--inline {
+  max-width: 460px;
+}
+
+.field-label {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.text-input,
+.select-input {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #8a948f;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text);
+  width: 100%;
+}
+
+.text-input[aria-invalid='true'] {
+  border-color: var(--danger);
+  border-width: 2px;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.date-filter {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+/* Court grid */
+
+.court-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.court {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.court-name {
+  font-weight: 700;
+  padding: 0 0.3rem;
+}
+
+.slot-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 0.5rem;
+}
+
+.slot {
+  font: inherit;
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  text-align: left;
+}
+
+.slot--free {
+  background: var(--free-bg);
+  border-color: var(--free-border);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.slot--free:hover {
+  background: #d4ebdc;
+}
+
+.slot--taken {
+  background: repeating-linear-gradient(
+      135deg,
+      #e9e9e9,
+      #e9e9e9 6px,
+      #dcdcdc 6px,
+      #dcdcdc 12px
+    );
+  border: 1px dashed var(--taken-border);
+  color: #4b4f4d;
+  cursor: not-allowed;
+}
+
+.slot-hour {
+  font-weight: 600;
+}
+
+.slot-status {
+  font-size: 0.88rem;
+}
+
+/* Customer reservations */
+
+.reservation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.reservation-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+}
+
+.reservation-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.reservation-meta,
+.reservation-timer {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.reservation-timer span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Dialog */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 23, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.dialog {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.dialog-title {
+  margin-bottom: 0.75rem;
+}
+
+.dialog-summary {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.confirm-list {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.2rem;
+}
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table th {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .date-filter {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
