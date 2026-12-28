@@ -1,0 +1,14 @@
+# @author      Leonardo Lima (KREV)
+# @github      https://github.com/leonardomalves
+#
+# @project     embarca-quadras
+# @file        requirements-dev.txt
+# @description Pinned test dependencies, installed only in the Docker test stage.
+#
+# Copyright (c) 2026 Leonardo Lima
+
+-r requirements.txt
+pytest==8.4.2
+pluggy==1.7.0
+iniconfig==2.3.1
+Pygments==2.21.1
