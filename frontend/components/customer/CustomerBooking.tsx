@@ -104,6 +104,8 @@ export function CustomerBooking() {
   const loadMine = useCallback(async () => {
     try {
       const data = await getMyReservations();
+      const serverTime = data.reservations[0]?.server_time;
+      if (serverTime) setServerOffsetMs(computeServerOffset(serverTime));
       setReservations(data.reservations);
       setMyError(null);
     } catch (error) {
