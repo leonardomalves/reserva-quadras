@@ -51,6 +51,8 @@ Datas `YYYY-MM-DD`; instantes ISO 8601 em UTC. Todo erro segue:
 { "error": { "code": "slot_taken", "message": "Texto em português", "details": {} } }
 ```
 
+JSON malformado: 400 `invalid_json`. Corpo que não é objeto: 422 `validation_error`.
+
 ### `GET /health` → 200 `{ "status": "ok" }`
 
 ### `GET /slots` (público)
