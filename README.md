@@ -44,7 +44,7 @@ API, contra um Postgres real e descartável:
 docker compose --profile test run --rm --build api-test
 ```
 
-Tela (requer Node.js):
+Tela (requer Node.js 22.20 ou superior da linha 22):
 
 ```bash
 cd frontend

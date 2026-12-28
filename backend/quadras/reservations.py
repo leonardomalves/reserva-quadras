@@ -111,6 +111,15 @@ def create_reservation(
 ) -> dict[str, Any]:
     """Creates a pending reservation in one transaction, following the order in the specification."""
     try:
+        # Serializes requests of the same client and day, so parallel ones cannot skip the alert (RN7).
+        session.execute(
+            select(
+                func.pg_advisory_xact_lock(
+                    func.hashtextextended(f"{client_id}:{request.date.isoformat()}", 0)
+                )
+            )
+        )
+
         court = session.get(Court, request.court_id)
         if court is None:
             raise ApiError(
