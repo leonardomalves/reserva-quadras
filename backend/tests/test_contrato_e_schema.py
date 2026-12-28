@@ -123,3 +123,11 @@ def test_seed_e_idempotente_e_exige_as_variaveis(app: Any) -> None:
         seed_entries_from_env({"SEED_ADMIN_EMAIL": "x@y.test"})
     with pytest.raises(SeedError):
         seed_entries_from_env({**env, "SEED_ADMIN_PASSWORD": "curta"})
+
+
+def test_entradas_que_o_banco_nao_aceita_viram_422(app: Any) -> None:
+    client = app.test_client()
+    for corpo in (reserva(court_id=10**20), reserva(name="A\x00na")):
+        assert client.post("/reservations", json=corpo).status_code == 422
+    login_invalido = {"email": "a\x00@b.co", "password": "qualquer-senha"}
+    assert client.post("/auth/login", json=login_invalido).status_code == 422

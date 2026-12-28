@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import threading
+import uuid
 from collections.abc import Callable
 from typing import Any
 
@@ -111,3 +112,18 @@ def test_CA6_ultimo_admin_resiste_a_pedidos_simultaneos(app: Any) -> None:
     assert perdedora.get_json()["error"]["code"] == "last_admin"
     ativos = scalar(app, "SELECT count(*) FROM users WHERE role = 'admin' AND active")
     assert ativos == 1
+
+
+def test_CA8_pedidos_simultaneos_do_mesmo_cliente_nao_furam_o_alerta(app: Any) -> None:
+    cookie = str(uuid.uuid4())
+
+    def pedido(client: Any, hour: int) -> Any:
+        client.set_cookie("client_id", cookie)
+        return client.post("/reservations", json=reserva(hour=hour))
+
+    respostas = _corrida(app, [(lambda c, h=h: pedido(c, h)) for h in range(10, 16)])
+
+    assert sorted(r.status_code for r in respostas) == [201] + [409] * 5
+    codigos = {r.get_json()["error"]["code"] for r in respostas if r.status_code == 409}
+    assert codigos == {"multiple_confirmation_required"}
+    assert contar_todas(app) == 1

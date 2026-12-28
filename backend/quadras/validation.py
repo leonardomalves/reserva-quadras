@@ -23,6 +23,7 @@ from .permissions import ROLES
 
 NAME_MAX = 80
 PASSWORD_MIN = 8
+INT4_MAX = 2**31 - 1
 EMAIL_MAX = 254
 _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -67,7 +68,7 @@ def parse_reservation(body: dict[str, Any], tomorrow: dt.date) -> ReservationReq
     fields: dict[str, str] = {}
 
     court_id = body.get("court_id")
-    if not _is_int(court_id):
+    if not _is_int(court_id) or not 1 <= court_id <= INT4_MAX:
         fields["court_id"] = "Informe o número da quadra."
 
     day = parse_date(body.get("date"))
@@ -86,6 +87,8 @@ def parse_reservation(body: dict[str, Any], tomorrow: dt.date) -> ReservationReq
         fields["customer_name"] = "Informe o nome do cliente."
     elif not 1 <= len(name) <= NAME_MAX:
         fields["customer_name"] = f"O nome deve ter de 1 a {NAME_MAX} caracteres."
+    elif "\x00" in name:
+        fields["customer_name"] = "O nome tem um caractere inválido."
 
     confirm = body.get("confirm_multiple")
     if confirm is None:
@@ -117,7 +120,7 @@ def parse_login(body: dict[str, Any]) -> tuple[str, str]:
     fields: dict[str, str] = {}
     email = body.get("email")
     password = body.get("password")
-    if not isinstance(email, str) or not email.strip():
+    if not isinstance(email, str) or not email.strip() or "\x00" in email:
         fields["email"] = "Informe o e-mail."
     if not isinstance(password, str) or not password:
         fields["password"] = "Informe a senha."
@@ -127,7 +130,7 @@ def parse_login(body: dict[str, Any]) -> tuple[str, str]:
 
 
 def parse_email(value: Any) -> str | None:
-    if not isinstance(value, str):
+    if not isinstance(value, str) or "\x00" in value:
         return None
     email = value.strip().lower()
     local, sep, domain = email.partition("@")

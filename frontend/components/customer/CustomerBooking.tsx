@@ -119,13 +119,29 @@ export function CustomerBooking() {
   }, [loadSlots, loadMine]);
 
   const handleExpire = useCallback(
-    (reservationId: string) => {
-      setReservations((current) => current.filter((reservation) => reservation.id !== reservationId));
-      setNotice({ tone: 'info', text: 'Uma reserva venceu sem pagamento e o horário voltou a ficar livre.' });
+    async (reservationId: string) => {
+      try {
+        // The staff may have confirmed it meanwhile, so the server decides what happened.
+        let data = await getMyReservations();
+        let current = data.reservations.find((reservation) => reservation.id === reservationId);
+        for (let attempt = 0; current?.status === 'pending' && attempt < 5; attempt += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          data = await getMyReservations();
+          current = data.reservations.find((reservation) => reservation.id === reservationId);
+        }
+        setReservations(data.reservations);
+        setMyError(null);
+        setNotice(
+          current?.status === 'confirmed'
+            ? { tone: 'success', text: `Pagamento confirmado: ${current.court_name}, ${formatHourRange(current.hour)}.` }
+            : { tone: 'info', text: 'O prazo da reserva terminou e o horário voltou a ficar livre.' },
+        );
+      } catch (error) {
+        setMyError(messageFor(error));
+      }
       void loadSlots();
-      void loadMine();
     },
-    [loadSlots, loadMine],
+    [loadSlots],
   );
 
   function openBooking(court: CourtSlots, hour: number) {

@@ -249,6 +249,28 @@ describe('CustomerBooking', () => {
     expect(slotCalls).toBeGreaterThanOrEqual(2);
   });
 
+  it('CA4 ao zerar a contagem de uma reserva já paga, mostra a confirmação', async () => {
+    let mineCalls = 0;
+    renderCustomer({
+      'GET /api/slots': () => jsonResponse(200, slotsResponse()),
+      'GET /api/my-reservations': () => {
+        mineCalls += 1;
+        return jsonResponse(200, {
+          reservations: [
+            reservationFixture({
+              status: mineCalls > 1 ? 'confirmed' : 'pending',
+              expires_at: new Date(Date.now() + 1500).toISOString(),
+              server_time: undefined,
+            }),
+          ],
+        });
+      },
+    });
+
+    expect(await screen.findByText(/Pagamento confirmado: Quadra 1/, undefined, { timeout: 6000 })).toBeInTheDocument();
+    expect(screen.queryByText(/voltou a ficar livre/)).not.toBeInTheDocument();
+  });
+
   it('mostra erro com nova tentativa quando a grade não carrega', async () => {
     let slotCalls = 0;
     renderCustomer({
