@@ -1,0 +1,19 @@
+# @author      Leonardo Lima (KREV)
+# @github      https://github.com/leonardomalves
+#
+# @project     embarca-quadras
+# @file        .dockerignore
+# @description Keeps local dependencies, build output, secrets and test artifacts out of the image context.
+#
+# Copyright (c) 2026 Leonardo Lima
+
+node_modules
+.next
+coverage
+*.tsbuildinfo
+npm-debug.log*
+.git
+.env
+.env.*
+Dockerfile
+.dockerignore
